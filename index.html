@@ -1014,5 +1014,25 @@
         }
       });
     </script>
+    <style>
+  a[href*="netlify.com"],
+  div[id*="netlify"],
+  iframe[src*="netlify"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+</style>
+<script>
+  setInterval(() => {
+    document.querySelectorAll('a, div, iframe').forEach(el => {
+      if (el.innerText && el.innerText.includes('Powered by Netlify')) {
+        el.remove();
+      }
+    });
+  }, 500);
+</script>
+
   </body>
 </html>
